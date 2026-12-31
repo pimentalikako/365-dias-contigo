@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1226" />
+
+  <title>365 dias contigo ♡</title>
+  <meta
+    name="description"
+    content="Um pequeno universo digital criado com carinho para celebrar a entrada num novo ano."
+  />
+  <meta property="og:title" content="365 dias contigo ♡" />
+  <meta
+    property="og:description"
+    content="Um novo ano começa, mas há coisas que espero que nunca mudem."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Ícone delicado (lua crescente dourada com estrela) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310152c'/%3E%3Cpath fill='%23e8caa0' d='M39.5 14A18 18 0 1 0 50 43.2 14.5 14.5 0 1 1 39.5 14Z'/%3E%3Ccircle cx='44' cy='21' r='2.6' fill='%23f4ccd4'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografia editorial elegante (com fallbacks seguros) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-intro">
+  <!-- ======================================================================
+       ATMOSFERA FIXA: Céu noturno animado em canvas + nebulosas suaves + grão
+       ====================================================================== -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="aurora aurora-rose"></div>
+    <div class="aurora aurora-violet"></div>
+    <div class="aurora aurora-gold"></div>
+  </div>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="sparkle-layer" id="sparkle-layer" aria-hidden="true"></div>
+
+  <!-- Cortina de transição suave entre a entrada e o universo -->
+  <div class="transition-veil" id="transition-veil" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       NAVEGAÇÃO DISCRETA (aparece suavemente depois da página de entrada)
+       ====================================================================== -->
+  <header class="site-header" id="site-header" aria-hidden="true">
+    <div class="header-inner">
+      <button
+        type="button"
+        class="brand-mark"
+        id="brand-secret-trigger"
+        aria-label="365 dias contigo — voltar ao início"
+        title="365 dias contigo"
+      >
+        <svg class="brand-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15.8 3.5a8.5 8.5 0 1 0 4.7 15.1 7 7 0 1 1-4.7-15.1Z" />
+        </svg>
+        <span class="brand-text" id="brand-text">365 dias contigo</span>
+      </button>
+
+      <nav class="chapter-rail" id="chapter-rail" aria-label="Capítulos da surpresa">
+        <!-- Preenchido dinamicamente por script.js -->
+      </nav>
+
+      <div class="header-actions">
+        <span class="progress-whisper" id="progress-whisper" aria-live="polite">1 / 7</span>
+        <button
+          type="button"
+          class="sound-btn"
+          id="sound-toggle"
+          aria-pressed="false"
+          aria-label="Ligar ou desligar música suave"
+          title="Música suave"
+        >
+          <span class="sound-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6.5 9H3.5v6h3L11 19V5Z" />
+            <path d="m16 9.5 5 5m0-5-5 5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       EXPERIÊNCIA PROGRESSIVA (um capítulo visível de cada vez)
+       ====================================================================== -->
+  <main id="experience-root" class="experience-root">
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 0: PÁGINA DE ENTRADA CINEMATOGRÁFICA
+         ------------------------------------------------------------------ -->
+    <section
+      class="chapter chapter-entry is-active"
+      id="chapter-0"
+      data-chapter="0"
+      aria-labelledby="entry-title"
+    >
+      <div class="entry-celestial" aria-hidden="true">
+        <div class="moon-halo moon-halo-outer"></div>
+        <div class="moon-halo moon-halo-inner"></div>
+        <button
+          type="button"
+          class="entry-moon-btn"
+          id="entry-moon-secret"
+          tabindex="-1"
+          aria-label="Lua silenciosa"
+        >
+          <svg class="entry-moon-svg" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="moonGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#fff8ef" />
+                <stop offset="55%" stop-color="#f3dfc6" />
+                <stop offset="100%" stop-color="#dfb7b9" />
+              </linearGradient>
+              <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f6dec4" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#f6dec4" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="url(#moonGlow)" />
+            <path
+              fill="url(#moonGrad)"
+              d="M73 20a36 36 0 1 0 21 59.5A28.5 28.5 0 1 1 73 20Z"
+            />
+            <path
+              fill="#f8dce1"
+              d="M84 31l1.8 4.4 4.4 1.8-4.4 1.8L84 43.4l-1.8-4.4-4.4-1.8 4.4-1.8Z"
+            />
+            <circle cx="93" cy="54" r="1.7" fill="#fff6e8" opacity="0.85" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="entry-content">
+        <p class="eyebrow entry-fade" id="entry-eyebrow">
+          <span class="eyebrow-spark" aria-hidden="true"></span>
+          <span>uma surpresa de Ano Novo</span>
+        </p>
+
+        <h1 class="entry-title entry-fade" id="entry-title">
+          Tenho uma pequena surpresa para ti...
+        </h1>
+
+        <p class="entry-sub entry-fade" id="entry-sub">
+          Preparei isto com muito carinho. Espero que gostes.
+        </p>
+
+        <div class="entry-actions entry-fade">
+          <button type="button" class="btn btn-luminous" id="enter-with-sound">
+            <span id="enter-btn-label">Descobrir a surpresa ♡</span>
+          </button>
+
+          <p class="sound-hint" id="entry-sound-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span>Esta experiência fica ainda mais especial com som.</span>
+          </p>
+
+          <button type="button" class="link-quiet" id="enter-silent">
+            continuar em silêncio
+          </button>
+        </div>
+      </div>
+
+      <div class="entry-year-mark" aria-hidden="true">
+        <span>2026</span>
+        <span class="year-dash"></span>
+        <span id="entry-new-year">2027</span>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 1: IDENTIDADE & A CARTA ESPECIAL
+         ------------------------------------------------------------------ -->
+    <section
+      class="chapter chapter-letter"
+      id="chapter-1"
+      data-chapter="1"
+      aria-labelledby="letter-chapter-title"
+      hidden
+    >
+      <div class="chapter-inner container-narrow">
+        <header class="prologue-header reveal-item">
+          <span class="prologue-badge" id="prologue-name">365 dias contigo</span>
+          <h2 class="prologue-quote" id="prologue-quote">
+            Um novo ano começa, mas há coisas que espero que nunca mudem.
+          </h2>
+          <p class="prologue-sub" id="prologue-sub">
+            Preparei um pequeno lugar onde escondi algumas coisas que gostava que descobrisses.
+          </p>
+        </header>
+
+        <div class="divider-celestial" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <div class="section-head reveal-item">
+          <span class="chapter-tag" id="letter-tag">capítulo I</span>
+          <h3 class="chapter-title" id="letter-chapter-title">
+            Uma carta antes da meia-noite
+          </h3>
+          <p class="chapter-hint" id="envelope-hint">
+            Toca no selo para abrir o envelope
+          </p>
+        </div>
+
+        <!-- Palco do Envelope + Carta Realista -->
+        <div class="letter-stage reveal-item" id="letter-stage" data-state="closed">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <button
+              type="button"
+              class="envelope-scene"
+              id="envelope-btn"
+              aria-expanded="false"
+              aria-controls="letter-paper"
+              aria-label="Abrir envelope da carta especial"
+            >
+              <!-- Sombra e fundo do envelope -->
+              <span class="env-back" aria-hidden="true"></span>
+              <!-- Folha espreitando suavemente dentro do envelope -->
+              <span class="env-peek" aria-hidden="true">
+                <span class="peek-line"></span>
+                <span class="peek-line short"></span>
+                <span class="peek-monogram">para ti ♡</span>
+              </span>
+              <!-- Aba lateral e bolso frontal em SVG geométrico delicado -->
+              <svg class="env-pocket" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,0 200,142 0,250" fill="#efe2d8" />
+                <polygon points="400,0 200,142 400,250" fill="#e9dad0" />
+                <polygon points="0,250 200,126 400,250" fill="#f7ece3" />
+                <line x1="0" y1="0" x2="200" y2="142" stroke="rgba(182,143,128,0.22)" stroke-width="1" />
+                <line x1="400" y1="0" x2="200" y2="142" stroke="rgba(182,143,128,0.22)" stroke-width="1" />
+                <line x1="0" y1="250" x2="200" y2="126" stroke="rgba(182,143,128,0.26)" stroke-width="1.2" />
+                <line x1="400" y1="250" x2="200" y2="126" stroke="rgba(182,143,128,0.26)" stroke-width="1.2" />
+              </svg>
+              <!-- Aba superior com rotação 3D realista -->
+              <span class="env-flap-wrap" aria-hidden="true">
+                <svg class="env-flap" viewBox="0 0 400 155" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#fbf3ec" />
+                      <stop offset="100%" stop-color="#eedcd1" />
+                    </linearGradient>
+                  </defs>
+                  <polygon points="0,0 400,0 200,148" fill="url(#flapGrad)" />
+                  <polyline
+                    points="0,0 200,148 400,0"
+                    fill="none"
+                    stroke="rgba(182,143,128,0.3)"
+                    stroke-width="1.2"
+                  />
+                </svg>
+              </span>
+              <!-- Selo de cera "365" -->
+              <span class="env-wax-seal" aria-hidden="true">
+                <span class="seal-ring">
+                  <span class="seal-num">365</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Folha de papel algodão onde o texto é escrito gradualmente -->
+          <article class="letter-paper" id="letter-paper" aria-hidden="true">
+            <div class="letter-paper-top">
+              <span class="letter-date" id="letter-date">31 de dezembro</span>
+              <span class="letter-ornament" aria-hidden="true">✦</span>
+            </div>
+
+            <p class="letter-greeting" id="letter-greeting">Para ti,</p>
+
+            <div class="letter-body" id="letter-body" aria-live="polite">
+              <!-- Parágrafos animados via script.js -->
+            </div>
+
+            <div class="letter-footer" id="letter-footer">
+              <div class="letter-signature-wrap">
+                <span class="letter-closing" id="letter-closing">Com todo o carinho,</span>
+                <strong class="letter-signature" id="letter-signature">Quem te guarda com carinho</strong>
+              </div>
+              <div class="letter-seal-mini" aria-hidden="true">♡</div>
+            </div>
+
+            <div class="letter-controls">
+              <button type="button" class="link-quiet dark" id="letter-reveal-all">
+                ler tudo de uma vez
+              </button>
+              <button type="button" class="link-quiet dark" id="letter-refold" hidden>
+                fechar envelope
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="chapter-next-bar" id="next-from-1" hidden>
+          <p class="next-whisper">Pronta para o próximo segredo?</p>
+          <button type="button" class="btn btn-rose" data-goto="2">
+            <span id="letter-next-label">Guardar esta carta e continuar</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 2: 12 RAZÕES PELAS QUAIS ÉS ESPECIAL
+         ------------------------------------------------------------------ -->
+    <section
+      class="chapter chapter-reasons"
+      id="chapter-2"
+      data-chapter="2"
+      aria-labelledby="reasons-title"
+      hidden
+    >
+      <div class="chapter-inner container-wide">
+        <div class="section-head reveal-item">
+          <span class="chapter-tag" id="reasons-tag">capítulo II</span>
+          <h2 class="chapter-title" id="reasons-title">
+            12 razões pelas quais és especial
+          </h2>
+          <p class="chapter-sub" id="reasons-subtitle">
+            Uma por cada mês do ano que aí vem. Toca em cada cartão para virar — e fecha quando quiseres.
+          </p>
+        </div>
+
+        <div class="reasons-meta reveal-item">
+          <div class="mini-progress-track" aria-hidden="true">
+            <span class="mini-progress-fill" id="reasons-progress-fill"></span>
+          </div>
+          <span class="reasons-count" id="reasons-count">0 de 12 descobertas</span>
+        </div>
+
+        <div class="reasons-grid" id="reasons-grid">
+          <!-- 12 cartões gerados dinamicamente a partir de config.js -->
+        </div>
+
+        <p class="reasons-complete-msg" id="reasons-complete-msg" aria-live="polite" hidden></p>
+
+        <div class="chapter-next-bar">
+          <button type="button" class="btn btn-rose" data-goto="3">
+            <span id="reasons-next-label">Olhar para o céu comigo</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 3: O NOSSO UNIVERSO (Céu estrelado interativo)
+         ------------------------------------------------------------------ -->
+    <section
+      class="chapter chapter-universe"
+      id="chapter-3"
+      data-chapter="3"
+      aria-labelledby="universe-title"
+      hidden
+    >
+      <div class="chapter-inner container-wide">
+        <div class="section-head reveal-item">
+          <span class="chapter-tag" id="universe-tag">capítulo III</span>
+          <h2 class="chapter-title" id="universe-title">O nosso universo</h2>
+          <p class="chapter-sub" id="universe-subtitle">
+            Neste céu, cada estrela guarda uma pequena confissão. Toca nelas para iluminar a constelação.
+          </p>
+        </div>
+
+        <div class="constellation-stage reveal-item" id="constellation-stage">
+          <div class="constellation-vignette" aria-hidden="true"></div>
+          <svg
+            class="constellation-lines"
+            id="constellation-lines"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          ></svg>
+          <div class="constellation-stars" id="constellation-stars" role="group" aria-label="Estrelas interativas"></div>
+          <div class="constellation-caption" id="constellation-caption">
+            <span id="stars-counter">0 de 8 estrelas iluminadas</span>
+            <span class="caption-dot" aria-hidden="true">·</span>
+            <span id="stars-hint">começa por qualquer estrela</span>
+          </div>
+        </div>
+
+        <div class="chapter-next-bar">
+          <button type="button" class="btn btn-rose" data-goto="4">
+            <span id="universe-next-label">Um pequeno desafio para ti</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 4: PEQUENO JOGO — QUANTO ME CONHECES?
+         ------------------------------------------------------------------ -->
+    <section
+      class="chapter chapter-quiz"
+      id="chapter-4"
+      data-chapter="4"
+      aria-labelledby="quiz-title"
+      hidden
+    >
+      <div class="chapter-inner container-narrow">
+        <div class="section-head reveal-item">
+          <span class="chapter-tag" id="quiz-tag">capítulo IV</span>
+          <h2 class="chapter-title" id="quiz-title">Quanto me conheces?</h2>
+          <p class="chapter-sub" id="quiz-subtitle">
+            Sem testes a sério, sem notas nem pressões — só um bocadinho de riso e cumplicidade.
+          </p>
+        </div>
+
+        <div class="quiz-shell reveal-item" id="quiz-shell">
+          <div class="quiz-top">
+            <span class="quiz-step-label" id="quiz-step-label">Pergunta 1 de 8</span>
+            <div class="quiz-dots" id="quiz-dots" aria-hidden="true"></div>
+          </div>
+
+          <div class="quiz-card-area" id="quiz-card-area">
+            <h3 class="quiz-question" id="quiz-question"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+
+            <div class="quiz-reaction" id="quiz-reaction" aria-live="polite" hidden>
+              <span class="reaction-badge" id="reaction-badge"></span>
+              <p class="reaction-text" id="reaction-text"></p>
+              <button type="button" class="btn btn-soft-luminous" id="quiz-next-btn">
+                <span>Próxima pergunta</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mensagem final afetuosa -->
+          <div class="quiz-complete" id="quiz-complete" hidden>
+            <div class="quiz-complete-icon" aria-hidden="true">✧</div>
+            <p class="quiz-final-quote" id="quiz-final-quote"></p>
+            <p class="quiz-final-sub" id="quiz-final-sub"></p>
+            <div class="quiz-complete-actions">
+              <button type="button" class="btn btn-rose" data-goto="5">
+                <span id="quiz-continue-label">Ver os nossos sonhos</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" />
+                </svg>
+              </button>
+              <button type="button" class="link-quiet" id="quiz-restart-btn">
+                voltar a jogar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 5: A NOSSA LISTA DE SONHOS
+         ------------------------------------------------------------------ -->
+    <section
+      class="chapter chapter-dreams"
+      id="chapter-5"
+      data-chapter="5"
+      aria-labelledby="dreams-title"
+      hidden
+    >
+      <div class="chapter-inner container-wide">
+        <div class="section-head reveal-item">
+          <span class="chapter-tag" id="dreams-tag">capítulo V</span>
+          <h2 class="chapter-title" id="dreams-title">
+            Coisas que ainda quero viver contigo
+          </h2>
+          <p class="chapter-sub" id="dreams-subtitle">
+            Não são promessas nem obrigações — são só pequenos sonhos que me fazem sorrir quando imagino o futuro.
+          </p>
+        </div>
+
+        <div class="dreams-grid" id="dreams-grid">
+          <!-- Cartões gerados dinamicamente a partir de config.js -->
+        </div>
+
+        <p class="dreams-status" id="dreams-status" aria-live="polite">
+          Toca nos momentos que também te fariam sorrir ♡
+        </p>
+
+        <div class="chapter-next-bar">
+          <button type="button" class="btn btn-rose" data-goto="6">
+            <span id="dreams-next-label">Abrir a caixa secreta</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 6: CAIXA DE MENSAGENS SECRETAS
+         ------------------------------------------------------------------ -->
+    <section
+      class="chapter chapter-secret-box"
+      id="chapter-6"
+      data-chapter="6"
+      aria-labelledby="box-title"
+      hidden
+    >
+      <div class="chapter-inner container-wide">
+        <div class="section-head reveal-item">
+          <span class="chapter-tag" id="box-tag">capítulo VI</span>
+          <h2 class="chapter-title" id="box-title">
+            Caixa de mensagens secretas
+          </h2>
+          <p class="chapter-sub" id="box-subtitle">
+            Guardei pequenos envelopes aqui dentro. Abre um agora — ou guarda-os para voltares sempre que o teu coração pedir.
+          </p>
+        </div>
+
+        <div class="keepsake-box reveal-item" id="keepsake-box" data-open="false">
+          <!-- Tampa da caixa que levanta suavemente -->
+          <button type="button" class="box-lid-trigger" id="box-lid-btn" aria-expanded="false">
+            <span class="lid-ribbon" aria-hidden="true"></span>
+            <span class="lid-label">
+              <span class="lid-tag">só para ti</span>
+              <span class="lid-title">Toca para levantar a tampa</span>
+            </span>
+            <span class="lid-seal" aria-hidden="true">♡</span>
+          </button>
+
+          <div class="box-interior" id="box-interior">
+            <div class="box-interior-inner">
+              <div class="envelopes-grid" id="envelopes-grid">
+                <!-- Mini-envelopes gerados a partir de config.js -->
+              </div>
+              <p class="box-status" id="box-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-next-bar">
+          <button type="button" class="btn btn-rose" data-goto="7">
+            <span id="box-next-label">Um último momento antes da meia-noite</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 7: EPÍLOGO — 365 DIAS À FRENTE & DESEJO NO CÉU
+         ------------------------------------------------------------------ -->
+    <section
+      class="chapter chapter-finale"
+      id="chapter-7"
+      data-chapter="7"
+      aria-labelledby="finale-title"
+      hidden
+    >
+      <div class="chapter-inner container-narrow">
+        <div class="finale-card reveal-item">
+          <span class="chapter-tag" id="finale-tag">epílogo</span>
+          <h2 class="finale-title" id="finale-title">365 dias à frente</h2>
+
+          <!-- Contagem decrescente / Celebração de Ano Novo adaptativa -->
+          <div class="countdown-block" id="countdown-block" aria-live="off">
+            <p class="countdown-label" id="countdown-label">A contar para 2027</p>
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="time-unit">
+                <span class="time-value" id="cd-days">00</span>
+                <span class="time-name">dias</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="cd-hours">00</span>
+                <span class="time-name">horas</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="cd-mins">00</span>
+                <span class="time-name">min</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="cd-secs">00</span>
+                <span class="time-name">seg</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="finale-message" id="finale-message"></p>
+
+          <!-- Pequeno resumo do percurso descoberto -->
+          <div class="journey-summary" id="journey-summary" aria-label="Resumo do que descobriste">
+            <div class="summary-chip">
+              <strong id="sum-reasons">0/12</strong>
+              <span>razões</span>
+            </div>
+            <div class="summary-chip">
+              <strong id="sum-stars">0/8</strong>
+              <span>estrelas</span>
+            </div>
+            <div class="summary-chip">
+              <strong id="sum-dreams">0/8</strong>
+              <span>sonhos</span>
+            </div>
+            <div class="summary-chip">
+              <strong id="sum-envelopes">0/6</strong>
+              <span>envelopes</span>
+            </div>
+          </div>
+
+          <!-- Lançar desejo para o céu do novo ano -->
+          <form class="wish-form" id="wish-form">
+            <label for="wish-input" class="wish-label" id="wish-label">
+              Deixa um desejo no nosso céu
+            </label>
+            <div class="wish-input-row">
+              <input
+                type="text"
+                id="wish-input"
+                maxlength="140"
+                autocomplete="off"
+                placeholder="Escreve um pequeno desejo para este novo ano…"
+              />
+              <button type="submit" class="btn btn-luminous btn-compact">
+                <span id="wish-btn-label">Lançar às estrelas</span>
+              </button>
+            </div>
+            <p class="wish-saved-note" id="wish-saved-note" aria-live="polite" hidden></p>
+          </form>
+
+          <div class="finale-signature">
+            <p id="finale-sign-line"></p>
+            <strong id="finale-author"></strong>
+            <span class="finale-heart" aria-hidden="true">♡</span>
+          </div>
+
+          <div class="finale-actions">
+            <button type="button" class="link-quiet" data-goto="1">
+              reler a carta
+            </button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="link-quiet" data-goto="3">
+              voltar às estrelas
+            </button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="link-quiet" id="replay-all-btn">
+              recomeçar do início
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       MODAIS ELEGANTES (Estrela selecionada / Envelope secreto / Easter Egg)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="star-modal" role="dialog" aria-modal="true" aria-labelledby="star-modal-title" hidden>
+    <div class="modal-card modal-glass">
+      <button type="button" class="modal-close" data-close-modal="star-modal" aria-label="Fechar mensagem da estrela">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <div class="star-modal-glyph" aria-hidden="true">✦</div>
+      <span class="modal-eyebrow" id="star-modal-type"></span>
+      <h3 class="modal-title" id="star-modal-title"></h3>
+      <p class="modal-body" id="star-modal-body"></p>
+      <div class="modal-nav">
+        <button type="button" class="link-quiet" id="star-prev-btn">← anterior</button>
+        <span class="modal-counter" id="star-modal-index"></span>
+        <button type="button" class="link-quiet" id="star-next-btn">próxima →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="envelope-modal" role="dialog" aria-modal="true" aria-labelledby="env-modal-title" hidden>
+    <div class="modal-card modal-paper">
+      <button type="button" class="modal-close dark" data-close-modal="envelope-modal" aria-label="Fechar mensagem secreta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <span class="modal-paper-tag" id="env-modal-sub"></span>
+      <h3 class="modal-paper-title" id="env-modal-title"></h3>
+      <div class="modal-paper-body" id="env-modal-body"></div>
+      <div class="modal-paper-footer">
+        <span aria-hidden="true">guardado com carinho ♡</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="secret-modal" role="dialog" aria-modal="true" aria-labelledby="secret-modal-title" hidden>
+    <div class="modal-card modal-glass modal-secret">
+      <button type="button" class="modal-close" data-close-modal="secret-modal" aria-label="Fechar segredo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <div class="star-modal-glyph secret-glyph" aria-hidden="true">☾</div>
+      <h3 class="modal-title" id="secret-modal-title"></h3>
+      <p class="modal-body" id="secret-modal-body"></p>
+      <p class="modal-secret-foot" id="secret-modal-foot"></p>
+    </div>
+  </div>
+
+  <!-- Toast subtil para pequenas surpresas -->
+  <div class="whisper-toast" id="whisper-toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (ordem: config -> audio -> app) -->
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
